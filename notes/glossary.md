@@ -30,3 +30,5 @@ One-line starter definitions. Deeper notes go in `stage-N.md` after seeing the t
 | Noise floor | How much the metric moves from randomness alone (e.g. changing the seed); smaller "improvements" aren't real |
 | `n_estimators` | RandomForest hyperparameter: how many trees to build |
 | `max_depth` | RandomForest hyperparameter: how many yes/no questions each tree can ask (`None` = unlimited) |
+| Serialization | Turning an in-memory Python object (the trained model) into a file on disk. `joblib.dump` saves it, `joblib.load` reads it back |
+| Input schema | The exact feature names (and order) the model was trained on. Every prediction request must match it |

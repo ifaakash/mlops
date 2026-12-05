@@ -1,4 +1,7 @@
-"""Step 3: train two models on the same split and compare them."""
+"""Step 4: train the chosen model, evaluate it, save it as an artifact."""
+from pathlib import Path
+
+import joblib
 from sklearn.datasets import fetch_california_housing
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression
@@ -9,8 +12,10 @@ TEST_SIZE = 0.2      # 20% of rows hidden from the model during training
 RANDOM_STATE = 42    # fixed seed -> same split every run
 
 # Hyperparameters for RandomForest (you choose these; the model doesn't learn them)
-N_ESTIMATORS = 10   # number of trees
-MAX_DEPTH = None     # None = each tree grows until it fits its data perfectly
+N_ESTIMATORS = 100   # number of trees
+MAX_DEPTH = 15       # chosen: ~$500 worse than unlimited depth, ~60MB vs ~145MB
+
+MODEL_PATH = Path("models/model.joblib")
 
 # X = features (inputs), y = target (what we predict). Price is in $100k units.
 X, y = fetch_california_housing(return_X_y=True, as_frame=True)
@@ -38,3 +43,8 @@ for name, model in models.items():
     print(f"  Train MAE: {train_mae:.3f}  (~${train_mae * 100_000:,.0f})")
     print(f"  Test  MAE: {test_mae:.3f}  (~${test_mae * 100_000:,.0f})")
     print(f"  Gap (test - train): {test_mae - train_mae:.3f}\n")
+
+# Only the chosen model becomes the artifact; the baseline is just for comparison
+MODEL_PATH.parent.mkdir(exist_ok=True)
+joblib.dump(models["RandomForest"], MODEL_PATH)
+print(f"Saved RandomForest -> {MODEL_PATH}")
