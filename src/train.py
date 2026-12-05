@@ -5,7 +5,7 @@ from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
 
 TEST_SIZE = 0.5      # 20% of rows hidden from the model during training
-RANDOM_STATE = 42    # fixed seed -> same split every run
+RANDOM_STATE = 7    # fixed seed -> same split every run
 
 # X = features (inputs), y = target (what we predict). Price is in $100k units.
 X, y = fetch_california_housing(return_X_y=True, as_frame=True)
