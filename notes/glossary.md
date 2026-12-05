@@ -26,3 +26,7 @@ One-line starter definitions. Deeper notes go in `stage-N.md` after seeing the t
 | LinearRegression | A model that fits a straight-line relationship between features and target |
 | RandomForest | A model made of many decision trees that average their answers |
 | Model artifact | The saved trained model file (here `model.joblib`) that serving loads |
+| Baseline | The first simple model whose score every later model must beat |
+| Noise floor | How much the metric moves from randomness alone (e.g. changing the seed); smaller "improvements" aren't real |
+| `n_estimators` | RandomForest hyperparameter: how many trees to build |
+| `max_depth` | RandomForest hyperparameter: how many yes/no questions each tree can ask (`None` = unlimited) |

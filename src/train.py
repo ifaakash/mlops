@@ -1,11 +1,16 @@
-"""Step 2: split data -> train a model -> measure how good it is."""
+"""Step 3: train two models on the same split and compare them."""
 from sklearn.datasets import fetch_california_housing
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
 
-TEST_SIZE = 0.5      # 20% of rows hidden from the model during training
-RANDOM_STATE = 7    # fixed seed -> same split every run
+TEST_SIZE = 0.2      # 20% of rows hidden from the model during training
+RANDOM_STATE = 42    # fixed seed -> same split every run
+
+# Hyperparameters for RandomForest (you choose these; the model doesn't learn them)
+N_ESTIMATORS = 10   # number of trees
+MAX_DEPTH = None     # None = each tree grows until it fits its data perfectly
 
 # X = features (inputs), y = target (what we predict). Price is in $100k units.
 X, y = fetch_california_housing(return_X_y=True, as_frame=True)
@@ -13,14 +18,23 @@ X, y = fetch_california_housing(return_X_y=True, as_frame=True)
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE
 )
-print(f"Train rows: {len(X_train)} | Test rows: {len(X_test)}")
+print(f"Train rows: {len(X_train)} | Test rows: {len(X_test)}\n")
 
-model = LinearRegression()
-model.fit(X_train, y_train)  # training: model learns its parameters from train data only
+models = {
+    "LinearRegression (baseline)": LinearRegression(),
+    "RandomForest": RandomForestRegressor(
+        n_estimators=N_ESTIMATORS,
+        max_depth=MAX_DEPTH,
+        random_state=RANDOM_STATE,  # trees use randomness too -> seed it
+        n_jobs=-1,                  # use all CPU cores
+    ),
+}
 
-# Score on both sets: train = data it has seen, test = data it has never seen
-train_mae = mean_absolute_error(y_train, model.predict(X_train))
-test_mae = mean_absolute_error(y_test, model.predict(X_test))
-
-print(f"Train MAE: {train_mae:.3f}  (~${train_mae * 100_000:,.0f} off on average)")
-print(f"Test  MAE: {test_mae:.3f}  (~${test_mae * 100_000:,.0f} off on average)")
+for name, model in models.items():
+    model.fit(X_train, y_train)  # training: model learns its parameters from train data only
+    train_mae = mean_absolute_error(y_train, model.predict(X_train))
+    test_mae = mean_absolute_error(y_test, model.predict(X_test))
+    print(f"{name}")
+    print(f"  Train MAE: {train_mae:.3f}  (~${train_mae * 100_000:,.0f})")
+    print(f"  Test  MAE: {test_mae:.3f}  (~${test_mae * 100_000:,.0f})")
+    print(f"  Gap (test - train): {test_mae - train_mae:.3f}\n")
