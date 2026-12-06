@@ -32,3 +32,5 @@ One-line starter definitions. Deeper notes go in `stage-N.md` after seeing the t
 | `max_depth` | RandomForest hyperparameter: how many yes/no questions each tree can ask (`None` = unlimited) |
 | Serialization | Turning an in-memory Python object (the trained model) into a file on disk. `joblib.dump` saves it, `joblib.load` reads it back |
 | Input schema | The exact feature names (and order) the model was trained on. Every prediction request must match it |
+| Out-of-distribution (OOD) | Input that falls outside the range the model saw during training; predictions there are unreliable |
+| Extrapolation | Predicting beyond the training range. Tree models can't do it; they just return the edge value |
