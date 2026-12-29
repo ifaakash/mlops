@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "title": "Tailnet Homelab",
+    "subtitle": "One k3s + GitOps + MLflow platform across a Pi, Oracle, AWS and Azure, joined over Tailscale",
+    "owner": "Aakash",
+    "updated": "2026-12-29",
+    "currentPhase": "P0",
+    "northStar": "A shared platform where any workload, mine or my friend's, ships by a Git merge: Argo CD deploys it onto the right node class, it is monitored from outside home, its data is backed up offsite, and burst VMs come and go without breaking anything.",
+    "principles": [
+      { "label": "Git is the only door", "what": "Friend never gets kubectl or SSH" },
+      { "label": "Pi is the core", "what": "State lives on the SSD; known SPOF" },
+      { "label": "Taint by default", "what": "Nothing lands on small or ad-hoc nodes by accident" }
+    ]
+  },
+
+  "tracks": [
+    { "id": "network", "name": "Network", "desc": "Tailscale, tags, ACL policy as code" },
+    { "id": "cluster", "name": "Cluster", "desc": "k3s across sites, taints, node classes" },
+    { "id": "gitops", "name": "GitOps", "desc": "Argo CD, repo layout, friend access" },
+    { "id": "platform", "name": "Platform", "desc": "Postgres, MinIO, MLflow on the Pi" },
+    { "id": "obs", "name": "Observability", "desc": "Metrics, logs, external probes" },
+    { "id": "reliability", "name": "Reliability", "desc": "Backups, burst nodes, DR, public edge" }
+  ],
+
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Foundation",
+      "window": "Next up",
+      "goal": "Every machine is on the tailnet with the right tag, and network access is written as code before anything runs",
+      "learn": ["WireGuard mesh", "Tailscale tags", "ACL policy as code", "Key expiry", "CPU arch (uname -m)"],
+      "tasks": [
+        { "id": "P0-00", "title": "Design session: topology, access model, scheduling model", "track": "network", "status": "done", "done_on": "2026-12-29" },
+        { "id": "P0-01", "title": "Check Oracle CPU arch (uname -m) and Pi SSD mount (lsblk)", "track": "cluster", "status": "todo" },
+        { "id": "P0-02", "title": "Tailscale on Pi + 2 Oracle VMs; apply tags; disable key expiry on servers", "track": "network", "status": "todo" },
+        { "id": "P0-03", "title": "Tailnet policy file in Git: admin all, friend only :443 + Argo CD UI", "track": "network", "status": "todo" },
+        { "id": "P0-04", "title": "Invite friend as tailnet member; prove :6443 and SSH are blocked", "track": "network", "status": "todo" },
+        { "id": "P0-S1", "title": "Side quest: GitHub Action that applies the tailnet policy on merge", "track": "network", "status": "todo", "optional": true }
+      ]
+    },
+    {
+      "id": "P1",
+      "name": "k3s cluster",
+      "window": "After P0",
+      "goal": "One k3s cluster spanning home and cloud, with node classes that keep pods off the small nodes unless asked",
+      "learn": ["Server vs agent", "Taints", "Tolerations", "nodeSelector", "kubelet reservations", "Multi-arch images"],
+      "tasks": [
+        { "id": "P1-01", "title": "k3s server on Pi bound to Tailscale IP (--node-ip, --flannel-iface)", "track": "cluster", "status": "todo" },
+        { "id": "P1-02", "title": "Join both Oracle VMs as agents over the tailnet", "track": "cluster", "status": "todo" },
+        { "id": "P1-03", "title": "Taint + label edge nodes (edge=true:NoSchedule, node-class=edge)", "track": "cluster", "status": "todo" },
+        { "id": "P1-04", "title": "Kubelet memory reservations on the 1GB nodes; measure agent RAM", "track": "cluster", "status": "todo" },
+        { "id": "P1-05", "title": "Prove it: pod without toleration stays on Pi; with toleration + selector lands on Oracle", "track": "cluster", "status": "todo" },
+        { "id": "P1-S1", "title": "Side quest: build one image for arm64 + amd64 with docker buildx", "track": "cluster", "status": "todo", "optional": true }
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "GitOps + friend onboarding",
+      "window": "After P1",
+      "goal": "A merge to main is the only way anything reaches the cluster, and the friend can ship to their namespaces only",
+      "learn": ["App-of-apps", "AppProject", "Argo CD RBAC", "ResourceQuota", "CODEOWNERS", "Branch protection"],
+      "tasks": [
+        { "id": "P2-01", "title": "Create homelab-gitops repo: platform/, apps/aakash/, apps/friend/", "track": "gitops", "status": "todo" },
+        { "id": "P2-02", "title": "Argo CD on the Pi; app-of-apps root Application", "track": "gitops", "status": "todo" },
+        { "id": "P2-03", "title": "AppProject 'friend': repo path apps/friend/, namespaces friend-*", "track": "gitops", "status": "todo" },
+        { "id": "P2-04", "title": "Argo CD RBAC (friend: read + sync own project); ResourceQuota on friend-*", "track": "gitops", "status": "todo" },
+        { "id": "P2-05", "title": "CODEOWNERS on platform/ + branch protection on main", "track": "gitops", "status": "todo" },
+        { "id": "P2-06", "title": "Friend test: PR to apps/friend/ deploys; PR to platform/ is blocked", "track": "gitops", "status": "todo" },
+        { "id": "P2-S1", "title": "Side quest: Sealed Secrets so secrets can live in Git", "track": "gitops", "status": "todo", "optional": true }
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Platform services",
+      "window": "After P2",
+      "goal": "MLflow tracking with a real database and artifact store, all on the Pi's SSD, reachable only inside the tailnet",
+      "learn": ["PV / PVC", "local-path provisioner", "StatefulSet", "Ingress hostnames", "Stateful vs stateless"],
+      "tasks": [
+        { "id": "P3-01", "title": "Postgres on Pi SSD (local-path PVC) via Argo CD", "track": "platform", "status": "todo" },
+        { "id": "P3-02", "title": "MinIO bucket for MLflow artifacts", "track": "platform", "status": "todo" },
+        { "id": "P3-03", "title": "MLflow tracking server wired to Postgres + MinIO", "track": "platform", "status": "todo" },
+        { "id": "P3-04", "title": "Traefik ingress with tailnet-only hostnames", "track": "platform", "status": "todo" },
+        { "id": "P3-05", "title": "Log an IPL training run from the mlops repo; see it in the UI", "track": "platform", "status": "todo" }
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "Observability",
+      "window": "After P3",
+      "goal": "Know when something is down, including when the whole home network is down",
+      "learn": ["DaemonSets", "Scrape configs", "Blackbox probes", "Outside-in monitoring", "Alert routing"],
+      "tasks": [
+        { "id": "P4-01", "title": "Cut-down Prometheus + Grafana on the Pi", "track": "obs", "status": "todo" },
+        { "id": "P4-02", "title": "node_exporter + Alloy DaemonSets that tolerate the edge taint", "track": "obs", "status": "todo" },
+        { "id": "P4-03", "title": "Loki for logs from every node", "track": "obs", "status": "todo" },
+        { "id": "P4-04", "title": "Uptime Kuma on Oracle-1 probing Pi services from outside home", "track": "obs", "status": "todo" },
+        { "id": "P4-05", "title": "Alert to phone; drill: power off Oracle-1, see what fires", "track": "obs", "status": "todo" }
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "Backups and DR",
+      "window": "After P4",
+      "goal": "Lose the Pi's MLflow database on purpose and get it back from the offsite copy",
+      "learn": ["3-2-1 backups", "restic", "RPO / RTO", "Restore drills"],
+      "tasks": [
+        { "id": "P5-01", "title": "Attach Oracle block volume to Oracle-2 as the restic repo", "track": "reliability", "status": "todo" },
+        { "id": "P5-02", "title": "CronJob: Postgres dump + MinIO bucket to restic over the tailnet", "track": "reliability", "status": "todo" },
+        { "id": "P5-03", "title": "Restore drill: delete MLflow DB, restore, confirm runs are back", "track": "reliability", "status": "todo" },
+        { "id": "P5-04", "title": "Write down RPO/RTO and the Pi-is-SPOF recovery runbook", "track": "reliability", "status": "todo" }
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Burst nodes",
+      "window": "After P5",
+      "goal": "An AWS VM that joins on demand, runs only what tolerates it, and shuts down without breaking the cluster",
+      "learn": ["NotReady and eviction", "tolerationSeconds", "kubectl drain", "Stale nodes", "Cost control"],
+      "tasks": [
+        { "id": "P6-01", "title": "AWS VM on tailnet as tag:k3s-burst; join as agent", "track": "reliability", "status": "todo" },
+        { "id": "P6-02", "title": "Taint + label: burst=true:NoSchedule, node-class=burst", "track": "cluster", "status": "todo" },
+        { "id": "P6-03", "title": "Auto stop/start schedule on the instance", "track": "reliability", "status": "todo" },
+        { "id": "P6-04", "title": "Shutdown hook: kubectl drain before stop; uncordon on boot", "track": "reliability", "status": "todo" },
+        { "id": "P6-05", "title": "Drill: stop it mid-Job; watch NotReady, 300s eviction, rejoin", "track": "reliability", "status": "todo" },
+        { "id": "P6-S1", "title": "Side quest: Azure burst VM via Terraform with an ephemeral auth key", "track": "reliability", "status": "todo", "optional": true }
+      ]
+    },
+    {
+      "id": "P7",
+      "name": "Public edge",
+      "window": "Later",
+      "goal": "Expose chosen apps to the internet through Oracle without opening a single port at home",
+      "learn": ["Edge / origin split", "Reverse proxy", "Automatic TLS", "Rate limiting", "Attack surface"],
+      "tasks": [
+        { "id": "P7-01", "title": "Domain + DNS pointing at Oracle-1 public IP", "track": "reliability", "status": "todo" },
+        { "id": "P7-02", "title": "Caddy on Oracle-1 with TLS, proxying to Pi ingress over Tailscale", "track": "reliability", "status": "todo" },
+        { "id": "P7-03", "title": "Harden: allow-list paths, rate limits, CrowdSec or fail2ban", "track": "reliability", "status": "todo" },
+        { "id": "P7-04", "title": "Expose the IPL prediction API publicly", "track": "platform", "status": "todo" }
+      ]
+    }
+  ],
+
+  "nodes": [
+    {
+      "class": "control",
+      "machine": "Raspberry Pi",
+      "spec": "8 GB · arm64 · USB SSD · home",
+      "tag": "tag:k3s-server",
+      "taint": "none (server runs workloads too)",
+      "label": "node-class=control",
+      "runs": ["k3s server (sqlite)", "Argo CD", "Postgres, MinIO, MLflow", "Prometheus, Grafana, Loki", "Most app workloads"]
+    },
+    {
+      "class": "edge",
+      "machine": "Oracle VM ×2",
+      "spec": "1 GB · ~1 vCPU · public IP",
+      "tag": "tag:k3s-agent, tag:edge",
+      "taint": "edge=true:NoSchedule",
+      "label": "node-class=edge",
+      "runs": ["node_exporter + Alloy", "Uptime Kuma (outside probe)", "restic backup target", "Later: Caddy public edge"]
+    },
+    {
+      "class": "burst",
+      "machine": "AWS VM (Azure optional)",
+      "spec": "Sized per job · auto stop/start",
+      "tag": "tag:k3s-burst",
+      "taint": "burst=true:NoSchedule",
+      "label": "node-class=burst",
+      "runs": ["Jobs and test workloads", "Stateless only, no PVCs", "Drained before every stop"]
+    }
+  ],
+
+  "burstFlow": [
+    { "step": "Scheduled stop", "what": "Shutdown hook runs kubectl drain" },
+    { "step": "Node NotReady", "what": "If drain was skipped, pods stay bound" },
+    { "step": "300s later", "what": "Default tolerationSeconds: pods evicted" },
+    { "step": "Start again", "what": "Same instance rejoins; uncordon" }
+  ],
+
+  "access": [
+    { "who": "Aakash", "role": "Admin", "network": "Full tailnet", "cluster": "cluster-admin via kubectl", "git": "Owns platform/ (CODEOWNERS)" },
+    { "who": "Friend", "role": "Contributor", "network": "Only ingress :443 + Argo CD UI", "cluster": "No kubectl, no SSH, no :6443", "git": "PRs to apps/friend/ → friend-* namespaces" }
+  ],
+
+  "retros": [],
+
+  "log": [
+    { "date": "2026-12-29", "summary": "Designed the homelab: node classes (control, edge, burst), Git-only friend access, tailnet-first exposure. Created this tracker." }
+  ]
+}

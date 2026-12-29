@@ -1,0 +1,806 @@
+{
+  "meta": {
+    "title": "MLOps Journey",
+    "subtitle": "Build-first tracker: MLOps, DevOps, K8s, Linux & Networking, Tech bites, System Design",
+    "owner": "Aakash",
+    "updated": "2026-12-29",
+    "currentPhase": "P1",
+    "currentWeek": "W1",
+    "northStar": "Operate a production-style ML system end to end on a laptop: a model trained automatically, tracked, versioned with its data, promoted only if it beats production, served on Kubernetes via GitOps, monitored for silent failure, and retrained when the world changes.",
+    "rhythm": [
+      {
+        "block": "Main",
+        "time": "60-90 min",
+        "what": "That week's MLOps or K8s task"
+      },
+      {
+        "block": "Drill",
+        "time": "15 min",
+        "what": "Linux & networking, on something from the project"
+      },
+      {
+        "block": "Bite",
+        "time": "15 min",
+        "what": "Try one AI/tech tool or read one thing"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "mlops",
+      "name": "MLOps",
+      "desc": "The main project: IPL score model to production"
+    },
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "desc": "CI/CD, images, security; plus optional side quests"
+    },
+    {
+      "id": "k8s",
+      "name": "Kubernetes",
+      "desc": "k3d + ArgoCD, GitOps deployments"
+    },
+    {
+      "id": "linuxnet",
+      "name": "Linux & Networking",
+      "desc": "15-min daily command drills"
+    },
+    {
+      "id": "bite",
+      "name": "Tech/AI bites",
+      "desc": "15-min daily: stay current"
+    },
+    {
+      "id": "sysdesign",
+      "name": "System Design",
+      "desc": "Weekend design docs toward Platform Engineering"
+    }
+  ],
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Foundations",
+      "window": "Dec 6 - Dec 11",
+      "goal": "Learn what a model is in ops terms by training, saving and serving a simple house-price model",
+      "learn": [
+        "Train/test split, MAE",
+        "Overfitting vs underfitting",
+        "Noise floor",
+        "Training vs inference",
+        "Version skew"
+      ],
+      "tasks": [
+        {
+          "id": "P0-01",
+          "title": "Explore housing data; train LinearRegression; read MAE",
+          "track": "mlops",
+          "status": "done",
+          "done_on": "2026-12-06"
+        },
+        {
+          "id": "P0-02",
+          "title": "RandomForest depth/trees sweep: overfitting + noise floor",
+          "track": "mlops",
+          "status": "done",
+          "done_on": "2026-12-06"
+        },
+        {
+          "id": "P0-03",
+          "title": "Save model artifact; predict.py; schema + out-of-range failures",
+          "track": "mlops",
+          "status": "done",
+          "done_on": "2026-12-06"
+        },
+        {
+          "id": "P0-04",
+          "title": "FastAPI service with /health and /predict",
+          "track": "mlops",
+          "status": "done",
+          "done_on": "2026-12-06"
+        },
+        {
+          "id": "P0-05",
+          "title": "Dockerfile from uv.lock (--frozen), no requirements.txt",
+          "track": "devops",
+          "status": "done",
+          "done_on": "2026-12-06"
+        },
+        {
+          "id": "P0-06",
+          "title": "Harden image: slim base, pinned uv, non-root (2.12 GB to 714 MB)",
+          "track": "devops",
+          "status": "done",
+          "done_on": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "name": "Real data + model quality + CI",
+      "window": "Week 1: Dec 30 - Jan 5",
+      "goal": "Switch to IPL score prediction, master under/overfitting and metrics, and get CI building and pushing images",
+      "learn": [
+        "Feature engineering",
+        "Data leakage",
+        "Naive baseline",
+        "Validation curve",
+        "Time-based split",
+        "RMSE and R2",
+        "GHCR"
+      ],
+      "tasks": [
+        {
+          "id": "P1-01",
+          "title": "Tag housing-baseline; ingest Cricsheet IPL ball-by-ball data",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P1-02",
+          "title": "Features at the 10-over mark; data leakage lesson",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P1-03",
+          "title": "Naive baseline + LinearRegression; one-hot venue/team; MAE in runs",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P1-04",
+          "title": "Depth sweep validation curve; time-based vs random split",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P1-05",
+          "title": "RMSE, R2, error analysis; pick and save the model",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P1-06",
+          "title": "API schema + tests; fix CI (dev deps, train step, ruff)",
+          "track": "devops",
+          "status": "doing"
+        },
+        {
+          "id": "P1-07",
+          "title": "CI: build image tagged with SHA, push to GHCR, upload model",
+          "track": "devops",
+          "status": "todo"
+        },
+        {
+          "id": "P1-08",
+          "title": "Week 1 retro",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P1-S1",
+          "title": "Side quest: pre-commit hooks running ruff",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        },
+        {
+          "id": "P1-S2",
+          "title": "Side quest: Makefile/Taskfile for train, test, build",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        },
+        {
+          "id": "P1-S3",
+          "title": "Side quest: Trivy image scan in CI",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        },
+        {
+          "id": "P1-S4",
+          "title": "Side quest: Dependabot for uv + GitHub Actions",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        },
+        {
+          "id": "P1-S5",
+          "title": "Side quest: branch protection with required checks",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "K8s & GitOps",
+      "window": "Week 2: Jan 6 - Jan 12",
+      "goal": "Deploy the IPL API from GHCR to k3d argo-lab through ArgoCD, and get fluent with Kubernetes again",
+      "learn": [
+        "Pods, Deployments, Services",
+        "GitOps pull model",
+        "Probes and limits",
+        "Rollback via git revert",
+        "Ingress",
+        "HPA"
+      ],
+      "tasks": [
+        {
+          "id": "P2-01",
+          "title": "Start argo-lab; kubectl get/describe/logs; run API as bare Pod",
+          "track": "k8s",
+          "status": "todo"
+        },
+        {
+          "id": "P2-02",
+          "title": "Deployment + Service (Kustomize) + ArgoCD Application",
+          "track": "k8s",
+          "status": "todo"
+        },
+        {
+          "id": "P2-03",
+          "title": "Probes on /health; requests/limits; trigger OOMKilled",
+          "track": "k8s",
+          "status": "todo"
+        },
+        {
+          "id": "P2-04",
+          "title": "Ship v2 via Git; rollback via git revert; watch self-heal",
+          "track": "k8s",
+          "status": "todo"
+        },
+        {
+          "id": "P2-05",
+          "title": "ConfigMap + Secret; why edits do not restart pods",
+          "track": "k8s",
+          "status": "todo"
+        },
+        {
+          "id": "P2-06",
+          "title": "Ingress via Traefik at ipl-api.localhost:8080",
+          "track": "k8s",
+          "status": "todo"
+        },
+        {
+          "id": "P2-07",
+          "title": "metrics-server + HPA; load test with hey; week retro",
+          "track": "k8s",
+          "status": "todo"
+        },
+        {
+          "id": "P2-S1",
+          "title": "Side quest: k9s for cluster navigation",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        },
+        {
+          "id": "P2-S2",
+          "title": "Side quest: Sealed Secrets for the API Secret",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Tracking & registry",
+      "window": "After week 2",
+      "goal": "Record every training run and promote a model only when it beats production",
+      "learn": [
+        "Experiment tracking",
+        "Model registry",
+        "Champion/challenger",
+        "Promotion gate"
+      ],
+      "tasks": [
+        {
+          "id": "P3-01",
+          "title": "MLflow + MinIO in k3d, deployed via ArgoCD",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P3-02",
+          "title": "Log params, metrics and model from train.py",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P3-03",
+          "title": "Registry with @champion alias",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P3-04",
+          "title": "CI gate: beat champion by more than the noise floor",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P3-S1",
+          "title": "Side quest: actions-runner-controller in k3d",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        },
+        {
+          "id": "P3-S2",
+          "title": "Side quest: Terraform S3 + GitHub OIDC",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "Data versioning & pipelines",
+      "window": "TBD",
+      "goal": "Know exactly which data trained each model, and automate ingest to register",
+      "learn": [
+        "Data versioning",
+        "Pipelines/orchestration",
+        "Reproducibility"
+      ],
+      "tasks": [
+        {
+          "id": "P4-01",
+          "title": "DVC with a MinIO remote",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P4-02",
+          "title": "New IPL season = new data version",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P4-03",
+          "title": "Prefect flow: ingest, train, evaluate, register",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P4-S1",
+          "title": "Side quest: ADR on K8s CronJob vs Prefect",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "Monitoring & drift",
+      "window": "TBD",
+      "goal": "Catch the silent failure: a model that is fast, returns 200, and is wrong",
+      "learn": [
+        "Data drift",
+        "Concept drift",
+        "ML observability",
+        "SLOs"
+      ],
+      "tasks": [
+        {
+          "id": "P5-01",
+          "title": "Prometheus metrics from FastAPI",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P5-02",
+          "title": "kube-prometheus-stack via ArgoCD + Grafana dashboard",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P5-03",
+          "title": "Evidently drift: train 2018-22, serve 2023+ (Impact Player)",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P5-04",
+          "title": "Drift alert triggers retraining",
+          "track": "mlops",
+          "status": "todo"
+        },
+        {
+          "id": "P5-S1",
+          "title": "Side quest: SLOs + alert rules",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        },
+        {
+          "id": "P5-S2",
+          "title": "Side quest: Loki for logs",
+          "track": "devops",
+          "status": "todo",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Platform capstone",
+      "window": "TBD",
+      "goal": "Build a golden path so a second model can be onboarded in minutes",
+      "learn": [
+        "Golden paths",
+        "Self-service platforms",
+        "Developer experience"
+      ],
+      "tasks": [
+        {
+          "id": "P6-01",
+          "title": "Reusable GitHub Actions workflow",
+          "track": "devops",
+          "status": "todo"
+        },
+        {
+          "id": "P6-02",
+          "title": "Kustomize component or Helm chart for model APIs",
+          "track": "k8s",
+          "status": "todo"
+        },
+        {
+          "id": "P6-03",
+          "title": "ArgoCD ApplicationSet for all models",
+          "track": "k8s",
+          "status": "todo"
+        },
+        {
+          "id": "P6-04",
+          "title": "Developer docs + onboard 2nd model; measure time",
+          "track": "mlops",
+          "status": "todo"
+        }
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "id": "W1",
+      "phase": "P1",
+      "title": "Week 1: Real data + model quality + CI",
+      "dates": "Wed Dec 30 - Tue Jan 5",
+      "days": [
+        {
+          "day": "D1",
+          "date": "Wed Dec 30",
+          "main": "P1-01",
+          "drill": {
+            "id": "W1-L1",
+            "title": "head, wc, grep, awk on the IPL CSV",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W1-B1",
+            "title": "NetBird vs Tailscale: how they differ",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D2",
+          "date": "Thu Dec 31",
+          "main": "P1-02",
+          "drill": {
+            "id": "W1-L2",
+            "title": "find, xargs, sort | uniq -c",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W1-B2",
+            "title": "Install NetBird; explore netbird status",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D3",
+          "date": "Fri Jan 1",
+          "main": "P1-03",
+          "drill": {
+            "id": "W1-L3",
+            "title": "ps, top, signals (SIGTERM vs SIGKILL)",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W1-B3",
+            "title": "Ollama: run a local LLM, curl its API",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D4",
+          "date": "Sat Jan 2",
+          "main": "P1-04",
+          "drill": {
+            "id": "W1-L4",
+            "title": "ss -tlnp, lsof -i, curl -v on your API",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W1-B4",
+            "title": "Read a Hugging Face model card",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D5",
+          "date": "Sun Jan 3",
+          "main": "P1-05",
+          "drill": {
+            "id": "W1-L5",
+            "title": "dig, /etc/hosts, /etc/resolv.conf",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W1-B5",
+            "title": "MCP: add one MCP server to Claude Code",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D6",
+          "date": "Mon Jan 4",
+          "main": "P1-06",
+          "drill": {
+            "id": "W1-L6",
+            "title": "tcpdump a TCP 3-way handshake",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W1-B6",
+            "title": "Skim DevOps Weekly / SRE Weekly / The Batch",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D7",
+          "date": "Tue Jan 5",
+          "main": "P1-07",
+          "drill": {
+            "id": "W1-L7",
+            "title": "id, chmod/chown, /etc/passwd",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W1-B7",
+            "title": "NetBird: Mac + Ubuntu container as peers",
+            "status": "todo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "phase": "P2",
+      "title": "Week 2: K8s & GitOps",
+      "dates": "Wed Jan 6 - Tue Jan 12",
+      "days": [
+        {
+          "day": "D1",
+          "date": "Wed Jan 6",
+          "main": "P2-01",
+          "drill": {
+            "id": "W2-L1",
+            "title": "ip addr, ip route; node subnet (CIDR)",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W2-B1",
+            "title": "vLLM: what it is (tokens/sec, KV cache)",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D2",
+          "date": "Thu Jan 7",
+          "main": "P2-02",
+          "drill": {
+            "id": "W2-L2",
+            "title": "Service DNS with nslookup from a pod",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W2-B2",
+            "title": "Try k9s",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D3",
+          "date": "Fri Jan 8",
+          "main": "P2-03",
+          "drill": {
+            "id": "W2-L3",
+            "title": "cgroups: where the memory limit lives",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W2-B3",
+            "title": "Claude Code hooks and subagents",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D4",
+          "date": "Sat Jan 9",
+          "main": "P2-04",
+          "drill": {
+            "id": "W2-L4",
+            "title": "iptables/kube-proxy: Service IP to pod",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W2-B4",
+            "title": "OpenTelemetry in 15 minutes",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D5",
+          "date": "Sun Jan 10",
+          "main": "P2-05",
+          "drill": {
+            "id": "W2-L5",
+            "title": "journalctl, systemctl in a Multipass VM",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W2-B5",
+            "title": "Cilium and eBPF intro",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D6",
+          "date": "Mon Jan 11",
+          "main": "P2-06",
+          "drill": {
+            "id": "W2-L6",
+            "title": "curl -H Host: how Ingress routes",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W2-B6",
+            "title": "Headscale vs NetBird self-hosting",
+            "status": "todo"
+          }
+        },
+        {
+          "day": "D7",
+          "date": "Tue Jan 12",
+          "main": "P2-07",
+          "drill": {
+            "id": "W2-L7",
+            "title": "Reach the k3d app from a NetBird peer",
+            "status": "todo"
+          },
+          "bite": {
+            "id": "W2-B7",
+            "title": "Skim one newsletter issue",
+            "status": "todo"
+          }
+        }
+      ]
+    }
+  ],
+  "systemDesign": {
+    "approach": [
+      "End of each phase: a 1-page design doc / ADR for what you just built",
+      "Structure: requirements, component diagram, trade-offs, failure modes",
+      "Stretch it: what if 50 models, or 1000 requests/sec?",
+      "Claude reviews it like a staff engineer would"
+    ],
+    "reading": [
+      {
+        "title": "Google SRE book (free, sre.google)",
+        "why": "SLOs, monitoring, release engineering",
+        "status": "todo"
+      },
+      {
+        "title": "System Design Primer (GitHub)",
+        "why": "Load balancing, caching, queues, databases",
+        "status": "todo"
+      },
+      {
+        "title": "Designing Data-Intensive Applications, ch. 1-3",
+        "why": "Reliability, scalability, data models",
+        "status": "todo"
+      },
+      {
+        "title": "Platform Engineering (Fournier & Nowland)",
+        "why": "Building platforms for developers",
+        "status": "todo"
+      },
+      {
+        "title": "Team Topologies",
+        "why": "How platform teams serve other teams",
+        "status": "todo"
+      },
+      {
+        "title": "CNCF Platforms White Paper (free)",
+        "why": "What an internal platform contains",
+        "status": "todo"
+      }
+    ],
+    "exercises": [
+      {
+        "id": "SD-1",
+        "title": "Design doc: the model-serving system you built",
+        "after": "P1",
+        "status": "todo"
+      },
+      {
+        "id": "SD-2",
+        "title": "CI/CD platform for 50 teams",
+        "after": "P2",
+        "status": "todo"
+      },
+      {
+        "id": "SD-3",
+        "title": "Metrics and logging platform",
+        "after": "P3",
+        "status": "todo"
+      },
+      {
+        "id": "SD-4",
+        "title": "Multi-tenant Kubernetes platform",
+        "after": "P4",
+        "status": "todo"
+      },
+      {
+        "id": "SD-5",
+        "title": "ML platform for 20 models",
+        "after": "P5",
+        "status": "todo"
+      }
+    ]
+  },
+  "retros": [
+    {
+      "date": "2026-12-29",
+      "title": "Retro: P0 Foundations (Dec 6 - Dec 11)",
+      "wentWell": [
+        "Build-first worked: learned MAE and overfitting by tweaking real numbers",
+        "Challenged the stage order: CI moved earlier, registry after it has a consumer",
+        "Caught version skew: dropped requirements.txt for uv.lock --frozen",
+        "Image cut from 2.12 GB to 714 MB with slim base and explicit COPY"
+      ],
+      "toImprove": [
+        "CI workflow drafted but never ran (wrong train command, no dev deps, no tests)",
+        "3-week gap meant lost context",
+        "Image tag set by hand pointed at the wrong commit"
+      ],
+      "actions": [
+        "Daily rhythm: 60-90 min main + 15 min drill + 15 min bite",
+        "Update this tracker every session",
+        "Let CI tag images with the git SHA (P1 D7)"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-06",
+      "summary": "Stage 0: explored housing data, LinearRegression vs RandomForest, overfitting, saved model, FastAPI + first Dockerfile"
+    },
+    {
+      "date": "2026-12-11",
+      "summary": "Hardened Dockerfile (slim, pinned uv, non-root, 714 MB); drafted CI workflow"
+    },
+    {
+      "date": "2026-12-29",
+      "summary": "Back after a 3-week gap: re-planned into phases P0-P6, chose IPL dataset, created this tracker"
+    }
+  ]
+}
