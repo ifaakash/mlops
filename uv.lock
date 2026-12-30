@@ -87,7 +87,7 @@ wheels = [
 ]
 
 [[package]]
-name = "house-price-mlops"
+name = "cric-data-mlops"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
